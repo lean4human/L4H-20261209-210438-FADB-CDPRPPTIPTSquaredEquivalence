@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210438-FADB-CDPRPPTIPTSquaredEquivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $M_n(K)$ be the full matrix algebra over $K\\in\\{\\mathbb R,\\mathbb C\\}$. Consider the following three conjectures.\n\n- $\\mathrm{PPT}^2(\\mathbb C)$ says that for every $n\\ge 1$ and every complex-linear PPT map $\\Phi\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$, the composite $\\Phi\\circ\\Phi$ is entanglement breaking over $\\mathbb C$.\n- $\\mathrm{IPT}^2(\\mathbb C)$ and $\\mathrm{IPT}^2(\\mathbb R)$ both say that, for the indicated field $K$, the composite $\\Phi\\circ\\Phi$ is entanglement breaking over $K$ for every $n\\ge 1$ and every $K$-linear IPT map $\\Phi\\colon M_n(K)\\to M_n(K)$.\n\nAre the three conjectures equivalent? The target is the conjunction\n\n$$\n\\bigl(\\mathrm{PPT}^2(\\mathbb C)\\iff\\mathrm{IPT}^2(\\mathbb C)\\bigr)\n\\;\\land\\;\n\\bigl(\\mathrm{IPT}^2(\\mathbb C)\\iff\\mathrm{IPT}^2(\\mathbb R)\\bigr).\n$$\n\nEach conjecture quantifies over all matrix sizes before the equivalences are taken.",
+          "title": "Equivalence of the complex PPT-squared and the real and complex IPT-squared conjectures",
+          "value": "Proposition 9.9 gives the implications from complex PPT-squared to complex IPT-squared and then to real IPT-squared. The equivalence asks whether the partial-transpose invariance assumption and the change of scalar field preserve the strength of the universal square conjectures."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $M_n(K)$ 为域 $K\\in\\{\\mathbb R,\\mathbb C\\}$ 上的全矩阵代数。考虑以下三个猜想。\n\n- $\\mathrm{PPT}^2(\\mathbb C)$ 断言，对每个 $n\\ge 1$ 及每个复线性的 PPT 映射 $\\Phi\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$，复合映射 $\\Phi\\circ\\Phi$ 在复数域上破坏纠缠。\n- $\\mathrm{IPT}^2(\\mathbb C)$ 与 $\\mathrm{IPT}^2(\\mathbb R)$ 分别断言，对相应的域 $K$、每个 $n\\ge 1$ 及每个 $K$ 线性的 IPT 映射 $\\Phi\\colon M_n(K)\\to M_n(K)$，复合映射 $\\Phi\\circ\\Phi$ 在 $K$ 上破坏纠缠。\n\n这三个猜想是否等价？目标是以下两个等价关系同时成立。\n\n$$\n\\bigl(\\mathrm{PPT}^2(\\mathbb C)\\iff\\mathrm{IPT}^2(\\mathbb C)\\bigr)\n\\;\\land\\;\n\\bigl(\\mathrm{IPT}^2(\\mathbb C)\\iff\\mathrm{IPT}^2(\\mathbb R)\\bigr).\n$$\n\n每个猜想先对所有矩阵阶数作全称量化，再对这三个全称命题取等价关系。",
+          "title": "复数域 PPT 平方猜想与实、复数域 IPT 平方猜想的等价性",
+          "value": "命题 9.9 给出从复数域 PPT 平方猜想到复数域 IPT 平方猜想，再到实数域 IPT 平方猜想的蕴含。等价问题问的是，改用部分转置不变性并变更标量域后，全维数平方猜想是否仍具有相同的逻辑强度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giulio Chiribella",
+          "Kenneth R. Davidson",
+          "Vern I. Paulsen",
+          "Mizanur Rahaman"
+        ],
+        "locator": "§9.2, p. 25, first sentence after the proof of Proposition 9.9. “We do not know if these conjectures are equivalent.”",
+        "path": "README.md",
+        "prior_credit": "Chiribella, Davidson, Paulsen, and Rahaman ask the equivalence question after Proposition 9.9, which gives the two forward implications. Christandl posed the complex PPT-squared conjecture, as credited in §9.2. The cited TrureTuring result proves the two equivalences in the question.",
+        "revision": "c3281431f2bb52c507f979e44dbbea1d3587ba8c",
+        "sha256": "8de40b53816f45574d696f1723d4785a99a5a511b67e284efc895ae450a004eb"
+      },
+      "state": "preparing",
+      "target_digest": "c6e46010a77e87a4dedfc4b2c5174767e95b6de7587b6508aeef8ba4421570ac"
+    }
+  }
 }
