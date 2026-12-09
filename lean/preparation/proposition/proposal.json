@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Complete positivity means that every amplification $\\Phi\\otimes\\mathrm{id}_r$ preserves positive semidefiniteness.",
+      "id": "complete-positivity",
+      "lean_fragment": "noncomputable def CDPRPptIpt.amplify {𝕜 : Type} [RCLike 𝕜] {n m r : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin m) (Fin m) 𝕜)\n    (P : Matrix (Fin n × Fin r) (Fin n × Fin r) 𝕜) :\n    Matrix (Fin m × Fin r) (Fin m × Fin r) 𝕜 :=\n  fun a b => Φ (fun i j => P (i, a.2) (j, b.2)) a.1 b.1\n\ndef CDPRPptIpt.IsCompletelyPositive {𝕜 : Type} [RCLike 𝕜] {n m : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin m) (Fin m) 𝕜) : Prop :=\n  ∀ (r : ℕ) {P : Matrix (Fin n × Fin r) (Fin n × Fin r) 𝕜},\n    P.PosSemidef → (CDPRPptIpt.amplify Φ P).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Choi matrix of $\\Phi$ is $C_\\Phi=\\sum_{i,j}E_{ij}\\otimes\\Phi(E_{ij})$, where $E_{ij}$ are the matrix units.",
+      "id": "choi-matrix",
+      "lean_fragment": "noncomputable def CDPRPptIpt.choi {𝕜 : Type} [RCLike 𝕜] {n m : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin m) (Fin m) 𝕜) :\n    Matrix (Fin n × Fin m) (Fin n × Fin m) 𝕜 :=\n  fun a b => Φ (Matrix.single a.1 b.1 1) a.2 b.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\tau_n$ is ordinary transpose on the first factor.",
+      "id": "first-partial-transpose",
+      "lean_fragment": "def CDPRPptIpt.ptFirst {𝕜 : Type} {n m : ℕ}\n    (C : Matrix (Fin n × Fin m) (Fin n × Fin m) 𝕜) :\n    Matrix (Fin n × Fin m) (Fin n × Fin m) 𝕜 :=\n  fun a b => C (b.1, a.2) (a.1, b.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A map is PPT (positive partial transpose) if it is completely positive and $(\\tau_n\\otimes\\mathrm{id}_n)(C_\\Phi)$ is positive semidefinite, where $\\tau_n$ is ordinary transpose on the first factor.",
+      "id": "ppt-map",
+      "lean_fragment": "def CDPRPptIpt.IsPPT {𝕜 : Type} [RCLike 𝕜] {n m : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin m) (Fin m) 𝕜) : Prop :=\n  CDPRPptIpt.IsCompletelyPositive Φ ∧ (CDPRPptIpt.ptFirst (CDPRPptIpt.choi Φ)).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is IPT (invariant under partial transpose) if it is completely positive and $(\\tau_n\\otimes\\mathrm{id}_n)(C_\\Phi)=C_\\Phi$.",
+      "id": "ipt-map",
+      "lean_fragment": "def CDPRPptIpt.IsIPT {𝕜 : Type} [RCLike 𝕜] {n m : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin m) (Fin m) 𝕜) : Prop :=\n  CDPRPptIpt.IsCompletelyPositive Φ ∧ CDPRPptIpt.ptFirst (CDPRPptIpt.choi Φ) = CDPRPptIpt.choi Φ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite sum of $xx^*\\otimes yy^*$ with $x\\in K^n$ and $y\\in K^r$",
+      "id": "separable-cone",
+      "lean_fragment": "def CDPRPptIpt.SEP (𝕜 : Type) [RCLike 𝕜] (m r : ℕ) :\n    Set (Matrix (Fin m × Fin r) (Fin m × Fin r) 𝕜) :=\n  {X | ∃ (k : ℕ) (x : Fin k → Fin m → 𝕜) (y : Fin k → Fin r → 𝕜),\n    X = ∑ j, Matrix.kroneckerMap (· * ·)\n      (Matrix.vecMulVec (x j) (star (x j)))\n      (Matrix.vecMulVec (y j) (star (y j)))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A map is entanglement breaking over $K$ if, for every $r\\ge 1$ and every positive semidefinite $P$ on $K^n\\otimes K^r$, its image under $\\Phi\\otimes\\mathrm{id}_r$ is a finite sum of $xx^*\\otimes yy^*$ with $x\\in K^n$ and $y\\in K^r$.",
+      "id": "entanglement-breaking",
+      "lean_fragment": "def CDPRPptIpt.IsEB {𝕜 : Type} [RCLike 𝕜] {n m : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin m) (Fin m) 𝕜) : Prop :=\n  ∀ (r : ℕ) (P : Matrix (Fin n × Fin r) (Fin n × Fin r) 𝕜),\n    P.PosSemidef → CDPRPptIpt.amplify Φ P ∈ CDPRPptIpt.SEP 𝕜 m r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $\\mathrm{PPT}^2(\\mathbb C)$ says that for every $n\\ge 1$ and every complex-linear PPT map $\\Phi\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$, the composite $\\Phi\\circ\\Phi$ is entanglement breaking over $\\mathbb C$.",
+      "id": "complex-ppt-squared",
+      "lean_fragment": "def CDPRPptIpt.PPT2C : Prop :=\n  ∀ (n : ℕ) (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ),\n    CDPRPptIpt.IsPPT Φ → CDPRPptIpt.IsEB (Φ ∘ₗ Φ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $\\mathrm{IPT}^2(\\mathbb C)$ and $\\mathrm{IPT}^2(\\mathbb R)$ both say that, for the indicated field $K$, the composite $\\Phi\\circ\\Phi$ is entanglement breaking over $K$ for every $n\\ge 1$ and every $K$-linear IPT map $\\Phi\\colon M_n(K)\\to M_n(K)$.",
+      "id": "real-and-complex-ipt-squared",
+      "lean_fragment": "def CDPRPptIpt.IPT2 (𝕜 : Type) [RCLike 𝕜] : Prop :=\n  ∀ (n : ℕ) (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin n) (Fin n) 𝕜),\n    CDPRPptIpt.IsIPT Φ → CDPRPptIpt.IsEB (Φ ∘ₗ Φ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are the three conjectures equivalent? The target is the conjunction\n\n$$\n\\bigl(\\mathrm{PPT}^2(\\mathbb C)\\iff\\mathrm{IPT}^2(\\mathbb C)\\bigr)\n\\;\\land\\;\n\\bigl(\\mathrm{IPT}^2(\\mathbb C)\\iff\\mathrm{IPT}^2(\\mathbb R)\\bigr).\n$$\n\nEach conjecture quantifies over all matrix sizes before the equivalences are taken.",
+      "id": "global-equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (CDPRPptIpt.PPT2C ↔ CDPRPptIpt.IPT2 ℂ) ∧ (CDPRPptIpt.IPT2 ℂ ↔ CDPRPptIpt.IPT2 ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c3281431f2bb52c507f979e44dbbea1d3587ba8c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses the three universal square conjectures and requires the two connecting biconditionals. A proof of either polarity addresses the equivalence question posed after Proposition 9.9.",
+      "credit": "Giulio Chiribella, Kenneth R. Davidson, Vern I. Paulsen, and Mizanur Rahaman pose the equivalence question in arXiv:2207.02510v2. They credit Christandl with complex PPT-squared. The pinned TrureTuring declaration proves the equivalence.",
+      "motivation": "Proposition 9.9 gives a chain from complex PPT-squared through complex IPT-squared to real IPT-squared. The question asks whether invariance under partial transpose and the choice of scalar field preserve the strength of the three universal conjectures.",
+      "statement": "For each positive integer $n$, let $M_n(K)$ be the full matrix algebra over $K\\in\\{\\mathbb R,\\mathbb C\\}$. Consider the following three conjectures.\n\n- $\\mathrm{PPT}^2(\\mathbb C)$ says that for every $n\\ge 1$ and every complex-linear PPT map $\\Phi\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$, the composite $\\Phi\\circ\\Phi$ is entanglement breaking over $\\mathbb C$.\n- $\\mathrm{IPT}^2(\\mathbb C)$ and $\\mathrm{IPT}^2(\\mathbb R)$ both say that, for the indicated field $K$, the composite $\\Phi\\circ\\Phi$ is entanglement breaking over $K$ for every $n\\ge 1$ and every $K$-linear IPT map $\\Phi\\colon M_n(K)\\to M_n(K)$.\n\nAre the three conjectures equivalent? The target is the conjunction\n\n$$\n\\bigl(\\mathrm{PPT}^2(\\mathbb C)\\iff\\mathrm{IPT}^2(\\mathbb C)\\bigr)\n\\;\\land\\;\n\\bigl(\\mathrm{IPT}^2(\\mathbb C)\\iff\\mathrm{IPT}^2(\\mathbb R)\\bigr).\n$$\n\nEach conjecture quantifies over all matrix sizes before the equivalences are taken.",
+      "title": "Equivalence of the complex PPT-squared and the real and complex IPT-squared conjectures"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标分别定义三个对所有矩阵阶数的平方猜想，并要求连接三者的两条双向蕴含同时成立。证明命题或其否定均回答命题 9.9 之后的原文提问。",
+      "credit": "Giulio Chiribella、Kenneth R. Davidson、Vern I. Paulsen 与 Mizanur Rahaman 在固定论文版本提出等价性问题，并将复数域 PPT 平方猜想归功于 Christandl。所引 TrureTuring 固定声明证明两个等价关系。",
+      "motivation": "命题 9.9 给出从复数域 PPT 平方到复数域 IPT 平方，再到实数域 IPT 平方的蕴含链。作者进一步问，采用部分转置不变性和变更标量域是否保留三个全称猜想的逻辑强度。",
+      "statement": "对每个正整数 $n$，令 $M_n(K)$ 为域 $K\\in\\{\\mathbb R,\\mathbb C\\}$ 上的全矩阵代数。考虑以下三个猜想。\n\n- $\\mathrm{PPT}^2(\\mathbb C)$ 断言，对每个 $n\\ge 1$ 及每个复线性的 PPT 映射 $\\Phi\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$，复合映射 $\\Phi\\circ\\Phi$ 在复数域上破坏纠缠。\n- $\\mathrm{IPT}^2(\\mathbb C)$ 与 $\\mathrm{IPT}^2(\\mathbb R)$ 分别断言，对相应的域 $K$、每个 $n\\ge 1$ 及每个 $K$ 线性的 IPT 映射 $\\Phi\\colon M_n(K)\\to M_n(K)$，复合映射 $\\Phi\\circ\\Phi$ 在 $K$ 上破坏纠缠。\n\n这三个猜想是否等价？目标是以下两个等价关系同时成立。\n\n$$\n\\bigl(\\mathrm{PPT}^2(\\mathbb C)\\iff\\mathrm{IPT}^2(\\mathbb C)\\bigr)\n\\;\\land\\;\n\\bigl(\\mathrm{IPT}^2(\\mathbb C)\\iff\\mathrm{IPT}^2(\\mathbb R)\\bigr).\n$$\n\n每个猜想先对所有矩阵阶数作全称量化，再对这三个全称命题取等价关系。",
+      "title": "复数域 PPT 平方猜想与实、复数域 IPT 平方猜想的等价性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210438-FADB-CDPRPPTIPTSquaredEquivalence",
+  "review_scope": {
+    "boundary_cases": "The Lean natural-number quantifiers include zero. With n = 0 or r = 0 the relevant tensor matrices are empty, so the output is zero and the empty sum certifies separability. Positive sizes are exactly the cases in the source conjectures.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asks for the conjunction of complex PPT-squared if and only if complex IPT-squared and complex IPT-squared if and only if real IPT-squared.",
+      "correspondence": "Matrix units give the Choi entries with the input factor first. The transpose swaps first indices and amplification acts on matrix indices. Finite sums of positive rank-one tensor products realize the same-field separable cone. The square is self-composition.",
+      "definitions": "Section 3 gives the Choi matrix and complete positivity, §6 the same-field separable cone, §8 the amplified entanglement-breaking test, and §9.1 the complete positivity and first-transpose conditions defining PPT and IPT.",
+      "hypotheses": "Each conjecture covers every positive dimension and all scalar-linear endomorphisms of the corresponding full matrix algebra that satisfy PPT or IPT. For example, twice the identity map at dimension one meets the map predicates and changes both the trace and the identity.",
+      "reviewer": "site-review-BLeXfQ7SRJMml9byhRl-WkvnHHWW3TosaKviXBWGKJ8",
+      "scope": "All three size quantifiers are internal to their conjectures. Proposition 9.9 supplies the forward chain, and the post-proof sentence asks for equivalence of the universal propositions. The truth of each conjecture is a separate question.",
+      "source_statement": "In arXiv:2207.02510v2, §9.2, page 25, immediately after Proposition 9.9, the authors write “We do not know if these conjectures are equivalent.” The three referenced statements are Conjecture 9.5 and the complex and real cases of Conjecture 9.7."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines its own predicates using linear maps, positive semidefiniteness, matrix units and Kronecker products. The pinned TrureTuring statement is used by the separate proof candidate.",
+    "domains": "The scalar fields are ℝ and ℂ. Each map is linear over its own field and is a full-matrix endomorphism. The amplification ranges over all auxiliary matrix sizes and all positive semidefinite inputs of the prescribed shape.",
+    "nonvacuity": "Over either field the dimension-one identity is completely positive and has a positive and transpose-invariant Choi matrix. For positive tensor dimensions the separable cone contains nonzero products of rank-one positive matrices.",
+    "preparer": "site-publication-c3281431f2bb52c507f979e44dbbea1d3587ba8c",
+    "reviewer": "site-review-BLeXfQ7SRJMml9byhRl-WkvnHHWW3TosaKviXBWGKJ8",
+    "source_sha256": "8de40b53816f45574d696f1723d4785a99a5a511b67e284efc895ae450a004eb",
+    "target_digest": "c6e46010a77e87a4dedfc4b2c5174767e95b6de7587b6508aeef8ba4421570ac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giulio Chiribella",
+      "Kenneth R. Davidson",
+      "Vern I. Paulsen",
+      "Mizanur Rahaman"
+    ],
+    "locator": "§9.2, p. 25, first sentence after the proof of Proposition 9.9. “We do not know if these conjectures are equivalent.”",
+    "path": "README.md",
+    "prior_credit": "Chiribella, Davidson, Paulsen, and Rahaman ask the equivalence question after Proposition 9.9, which gives the two forward implications. Christandl posed the complex PPT-squared conjecture, as credited in §9.2. The cited TrureTuring result proves the two equivalences in the question.",
+    "revision": "c3281431f2bb52c507f979e44dbbea1d3587ba8c",
+    "sha256": "8de40b53816f45574d696f1723d4785a99a5a511b67e284efc895ae450a004eb"
+  },
+  "source_digest": "8de40b53816f45574d696f1723d4785a99a5a511b67e284efc895ae450a004eb",
+  "sources": {
+    "README.md": {
+      "sha256": "8de40b53816f45574d696f1723d4785a99a5a511b67e284efc895ae450a004eb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder Kronecker\n\n/-- The tensor amplification of a matrix map acts on the input indices. -/\nnoncomputable def CDPRPptIpt.amplify {𝕜 : Type} [RCLike 𝕜] {n m r : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin m) (Fin m) 𝕜)\n    (P : Matrix (Fin n × Fin r) (Fin n × Fin r) 𝕜) :\n    Matrix (Fin m × Fin r) (Fin m × Fin r) 𝕜 :=\n  fun a b => Φ (fun i j => P (i, a.2) (j, b.2)) a.1 b.1\n\ndef CDPRPptIpt.IsCompletelyPositive {𝕜 : Type} [RCLike 𝕜] {n m : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin m) (Fin m) 𝕜) : Prop :=\n  ∀ (r : ℕ) {P : Matrix (Fin n × Fin r) (Fin n × Fin r) 𝕜},\n    P.PosSemidef → (CDPRPptIpt.amplify Φ P).PosSemidef\n\n/-- The cone of finite sums of rank-one positive product matrices. -/\ndef CDPRPptIpt.SEP (𝕜 : Type) [RCLike 𝕜] (m r : ℕ) :\n    Set (Matrix (Fin m × Fin r) (Fin m × Fin r) 𝕜) :=\n  {X | ∃ (k : ℕ) (x : Fin k → Fin m → 𝕜) (y : Fin k → Fin r → 𝕜),\n    X = ∑ j, Matrix.kroneckerMap (· * ·)\n      (Matrix.vecMulVec (x j) (star (x j)))\n      (Matrix.vecMulVec (y j) (star (y j)))}\n\ndef CDPRPptIpt.IsEB {𝕜 : Type} [RCLike 𝕜] {n m : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin m) (Fin m) 𝕜) : Prop :=\n  ∀ (r : ℕ) (P : Matrix (Fin n × Fin r) (Fin n × Fin r) 𝕜),\n    P.PosSemidef → CDPRPptIpt.amplify Φ P ∈ CDPRPptIpt.SEP 𝕜 m r\n\n/-- The Choi matrix with the input factor first. -/\nnoncomputable def CDPRPptIpt.choi {𝕜 : Type} [RCLike 𝕜] {n m : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin m) (Fin m) 𝕜) :\n    Matrix (Fin n × Fin m) (Fin n × Fin m) 𝕜 :=\n  fun a b => Φ (Matrix.single a.1 b.1 1) a.2 b.2\n\n/-- Ordinary transpose on the input tensor factor. -/\ndef CDPRPptIpt.ptFirst {𝕜 : Type} {n m : ℕ}\n    (C : Matrix (Fin n × Fin m) (Fin n × Fin m) 𝕜) :\n    Matrix (Fin n × Fin m) (Fin n × Fin m) 𝕜 :=\n  fun a b => C (b.1, a.2) (a.1, b.2)\n\ndef CDPRPptIpt.IsPPT {𝕜 : Type} [RCLike 𝕜] {n m : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin m) (Fin m) 𝕜) : Prop :=\n  CDPRPptIpt.IsCompletelyPositive Φ ∧ (CDPRPptIpt.ptFirst (CDPRPptIpt.choi Φ)).PosSemidef\n\ndef CDPRPptIpt.IsIPT {𝕜 : Type} [RCLike 𝕜] {n m : ℕ}\n    (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin m) (Fin m) 𝕜) : Prop :=\n  CDPRPptIpt.IsCompletelyPositive Φ ∧ CDPRPptIpt.ptFirst (CDPRPptIpt.choi Φ) = CDPRPptIpt.choi Φ\n\ndef CDPRPptIpt.PPT2C : Prop :=\n  ∀ (n : ℕ) (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ),\n    CDPRPptIpt.IsPPT Φ → CDPRPptIpt.IsEB (Φ ∘ₗ Φ)\n\ndef CDPRPptIpt.IPT2 (𝕜 : Type) [RCLike 𝕜] : Prop :=\n  ∀ (n : ℕ) (Φ : Matrix (Fin n) (Fin n) 𝕜 →ₗ[𝕜] Matrix (Fin n) (Fin n) 𝕜),\n    CDPRPptIpt.IsIPT Φ → CDPRPptIpt.IsEB (Φ ∘ₗ Φ)\n\n/-- The equivalence question after Proposition 9.9 of arXiv:2207.02510v2, page 25. -/\ndef wishpool_target_prop : Prop :=\n  (CDPRPptIpt.PPT2C ↔ CDPRPptIpt.IPT2 ℂ) ∧ (CDPRPptIpt.IPT2 ℂ ↔ CDPRPptIpt.IPT2 ℝ)\n",
+    "state": "preparing",
+    "target_digest": "c6e46010a77e87a4dedfc4b2c5174767e95b6de7587b6508aeef8ba4421570ac"
+  },
+  "target_id": "proposition"
+}
