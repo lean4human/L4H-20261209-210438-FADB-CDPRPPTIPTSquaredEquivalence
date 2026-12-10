@@ -24,6 +24,30 @@
           "value": "命题 9.9 给出从复数域 PPT 平方猜想到复数域 IPT 平方猜想，再到实数域 IPT 平方猜想的蕴含。等价问题问的是，改用部分转置不变性并变更标量域后，全维数平方猜想是否仍具有相同的逻辑强度。"
         }
       },
+      "review": {
+        "boundary_cases": "The Lean natural-number quantifiers include zero. With n = 0 or r = 0 the relevant tensor matrices are empty, so the output is zero and the empty sum certifies separability. Positive sizes are exactly the cases in the source conjectures.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asks for the conjunction of complex PPT-squared if and only if complex IPT-squared and complex IPT-squared if and only if real IPT-squared.",
+          "correspondence": "Matrix units give the Choi entries with the input factor first. The transpose swaps first indices and amplification acts on matrix indices. Finite sums of positive rank-one tensor products realize the same-field separable cone. The square is self-composition.",
+          "definitions": "Section 3 gives the Choi matrix and complete positivity, §6 the same-field separable cone, §8 the amplified entanglement-breaking test, and §9.1 the complete positivity and first-transpose conditions defining PPT and IPT.",
+          "hypotheses": "Each conjecture covers every positive dimension and all scalar-linear endomorphisms of the corresponding full matrix algebra that satisfy PPT or IPT. For example, twice the identity map at dimension one meets the map predicates and changes both the trace and the identity.",
+          "reviewer": "site-review-BLeXfQ7SRJMml9byhRl-WkvnHHWW3TosaKviXBWGKJ8",
+          "scope": "All three size quantifiers are internal to their conjectures. Proposition 9.9 supplies the forward chain, and the post-proof sentence asks for equivalence of the universal propositions. The truth of each conjecture is a separate question.",
+          "source_statement": "In arXiv:2207.02510v2, §9.2, page 25, immediately after Proposition 9.9, the authors write “We do not know if these conjectures are equivalent.” The three referenced statements are Conjecture 9.5 and the complex and real cases of Conjecture 9.7."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines its own predicates using linear maps, positive semidefiniteness, matrix units and Kronecker products. The pinned TrureTuring statement is used by the separate proof candidate.",
+        "domains": "The scalar fields are ℝ and ℂ. Each map is linear over its own field and is a full-matrix endomorphism. The amplification ranges over all auxiliary matrix sizes and all positive semidefinite inputs of the prescribed shape.",
+        "evidence": {
+          "audit_sha256": "2c0717a3faaf39557cfd0e4635f7c7e6cbe9cd9e461163018b1f1689c43b5c73",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a2ce41fd91c68f7f63befe72bd2ce10291d2c032d40aba8e760bd305d5302600"
+        },
+        "nonvacuity": "Over either field the dimension-one identity is completely positive and has a positive and transpose-invariant Choi matrix. For positive tensor dimensions the separable cone contains nonzero products of rank-one positive matrices.",
+        "preparer": "site-publication-c3281431f2bb52c507f979e44dbbea1d3587ba8c",
+        "reviewer": "site-review-BLeXfQ7SRJMml9byhRl-WkvnHHWW3TosaKviXBWGKJ8",
+        "source_sha256": "8de40b53816f45574d696f1723d4785a99a5a511b67e284efc895ae450a004eb",
+        "target_digest": "c6e46010a77e87a4dedfc4b2c5174767e95b6de7587b6508aeef8ba4421570ac"
+      },
       "source": {
         "authors": [
           "Giulio Chiribella",
@@ -37,7 +61,7 @@
         "revision": "c3281431f2bb52c507f979e44dbbea1d3587ba8c",
         "sha256": "8de40b53816f45574d696f1723d4785a99a5a511b67e284efc895ae450a004eb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c6e46010a77e87a4dedfc4b2c5174767e95b6de7587b6508aeef8ba4421570ac"
     }
   }

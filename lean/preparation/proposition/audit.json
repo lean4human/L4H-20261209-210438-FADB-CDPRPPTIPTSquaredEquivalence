@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For r = 0 the amplified input and output are empty matrices, whose sole value is positive semidefinite.",
+      "clause": "complete-positivity",
+      "conclusion": "Each amplified image is positive semidefinite, giving complete positivity over the chosen field as in §3.",
+      "definitions": "The entry formula for amplify fixes the two auxiliary indices and applies the linear map to the remaining input matrix. It gives Phi tensor the identity on M_r(K).",
+      "dependencies": "The definition uses Mathlib positive semidefiniteness and the explicitly defined CDPRPptIpt.amplify.",
+      "hypotheses": "Section 3 uses positive amplifications with the adjoint convention of §2. PSD preservation at r = n sends the rank-one maximally entangled matrix to the Choi matrix after factor permutation. Its Hermitian property gives adjoint commutation by Lemma 3.1(i), which extends to each amplification by the entry formula.",
+      "nonvacuity": "At r = 1 the condition tests genuine positive matrices, and the identity map preserves them at every amplification.",
+      "quantifiers": "For every auxiliary natural number r and every matrix P on the input tensor space, positive semidefiniteness of P gives the premise.",
+      "scope_and_credit": "The definition comes from §3, page 6, and covers all amplification sizes and full matrix algebras.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a factor has dimension zero the index type is empty and the entry identity holds on the unique empty matrix.",
+      "clause": "choi-matrix",
+      "conclusion": "The array defines the input-first Choi matrix with the same coefficients as the paper’s matrix-unit sum.",
+      "definitions": "Matrix.single a.1 b.1 1 is the input matrix unit. Its image evaluated at a.2 and b.2 is the entry of the sum of E_ij tensor Phi(E_ij).",
+      "dependencies": "This construction uses Matrix.single and the two projections of Fin n × Fin m, independently of the PPT and IPT predicates.",
+      "hypotheses": "The only data needed for the Choi construction is a linear map on the full matrix algebra over the given field.",
+      "nonvacuity": "For the identity map at dimension one, the sole matrix unit maps to itself and the Choi entry is one.",
+      "quantifiers": "The Choi matrix has a pair of input and output indices on each side, ranging over all matrix entries.",
+      "scope_and_credit": "Section 3, page 6, defines this Choi matrix over both fields and fixes its input-first factor order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty index factor gives a unique matrix, which is fixed by partial transpose even at dimension zero.",
+      "clause": "first-partial-transpose",
+      "conclusion": "The operator sends the Choi matrix to the exact partial transpose used in both the PPT and IPT conditions.",
+      "definitions": "The entry C evaluated at (b.1, a.2) and (a.1, b.2) exchanges the first components and retains the output components. It implements ordinary transpose.",
+      "dependencies": "The definition uses product indices. The predicates apply it to CDPRPptIpt.choi in the same input-first order.",
+      "hypotheses": "Partial transpose is defined on all matrices of the indicated tensor shape. Positivity of a Choi matrix enters through the map predicates.",
+      "nonvacuity": "For n at least two, the transpose exchanges an off-diagonal input matrix unit with its reversed matrix unit.",
+      "quantifiers": "The index formula applies to each row and column pair and is uniform in both tensor dimensions.",
+      "scope_and_credit": "Section 9.1, page 21, uses ordinary transpose on the input factor and the identity on the output factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique zero-dimensional endomorphism is completely positive and has positive semidefinite empty Choi matrix and partial transpose.",
+      "clause": "ppt-map",
+      "conclusion": "The predicate is precisely the PPT map hypothesis in §9.1 and the premise of the complex square conjecture.",
+      "definitions": "The PPT predicate tests positive semidefiniteness of the first partial transpose of the input-first Choi matrix.",
+      "dependencies": "The predicate uses CDPRPptIpt.IsCompletelyPositive, CDPRPptIpt.choi, CDPRPptIpt.ptFirst and Mathlib PosSemidef.",
+      "hypotheses": "The conjunction requires complete positivity of the original map and positive semidefiniteness of the transposed Choi matrix.",
+      "nonvacuity": "The dimension-one complex identity map is completely positive and its partial transpose has sole entry one.",
+      "quantifiers": "For each candidate linear map, complete positivity quantifies over all auxiliary dimensions before the PPT property is used.",
+      "scope_and_credit": "Section 9.1 defines the predicate over both fields. Conjecture 9.5 uses it over the complex numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero dimension both Choi matrices are empty and equal, and the only endomorphism is completely positive.",
+      "clause": "ipt-map",
+      "conclusion": "The conjunction is the partial-transpose invariance hypothesis in Conjecture 9.7 for each scalar field.",
+      "definitions": "IPT requires equality of the first partial transpose of the Choi matrix with the original Choi matrix.",
+      "dependencies": "The predicate uses complete positivity, the input-first Choi construction and the previously defined first partial transpose.",
+      "hypotheses": "The map must be completely positive in addition to satisfying the Choi equality. Complete positivity ensures the original Choi matrix is positive semidefinite.",
+      "nonvacuity": "At dimension one over either field, the identity is completely positive and ordinary transpose fixes its scalar Choi matrix.",
+      "quantifiers": "The predicate applies to an arbitrary map over either field, and its complete positivity component ranges over every auxiliary dimension.",
+      "scope_and_credit": "Section 9.1 defines IPT, and Conjecture 9.7 uses that definition once over the reals and once over the complexes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum yields zero. An empty output or auxiliary index type makes zero the only possible output matrix.",
+      "clause": "separable-cone",
+      "conclusion": "The sum gives exactly SEP_1, which equals the separable positive cone SEP in §6.",
+      "definitions": "Matrix.vecMulVec with the starred vector gives the outer product with its adjoint. Finite spectral decompositions of the positive tensor factors in §6 give these product terms.",
+      "dependencies": "The definition uses finite sums, entrywise star on vectors, matrix outer products and the Kronecker product over the scalar field.",
+      "hypotheses": "Each vector pair has the output and auxiliary dimensions over the same field. Positive coefficients can be absorbed into the vectors by square roots.",
+      "nonvacuity": "One pair of nonzero vectors gives a nonzero positive product matrix in the cone when both factors have positive dimension.",
+      "quantifiers": "Membership asserts the existence of a finite term count k and one pair of vectors over the chosen field for each term.",
+      "scope_and_credit": "Section 6, page 12, gives the cone over each field. The source statement uses m = n for its endomorphisms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 0 the input and output are empty. At n = m = 0 the same holds for every r, with image zero in SEP.",
+      "clause": "entanglement-breaking",
+      "conclusion": "Each such image lies in SEP over the same field and on the output and auxiliary spaces.",
+      "definitions": "Section 8 defines entanglement breaking at p = 1. The Lean predicate uses the image under Phi tensor the identity in the same-field separable cone.",
+      "dependencies": "The property uses CDPRPptIpt.amplify and CDPRPptIpt.SEP with its output dimension, matching §8.",
+      "hypotheses": "Positive semidefiniteness is the only condition on P. The map has the specified linear input and output types.",
+      "nonvacuity": "For an identity endomorphism in dimension one, every auxiliary positive semidefinite matrix is separable by spectral decomposition on the auxiliary factor.",
+      "quantifiers": "For every auxiliary size r and every positive semidefinite P of the input tensor shape, the amplified output is tested.",
+      "scope_and_credit": "The condition is the full cone-valued test from §8, page 18, over the field in which the conjecture is stated.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0, all matrix tensor spaces underlying the square are empty, and the output zero is separable at all auxiliary sizes.",
+      "clause": "complex-ppt-squared",
+      "conclusion": "Every complex PPT endomorphism has an entanglement-breaking square over the complex numbers, as in Conjecture 9.5.",
+      "definitions": "PPT2C uses the PPT Choi property and applies the entanglement-breaking predicate to Lean linear-map composition of Phi with itself.",
+      "dependencies": "The obligation depends on IsPPT, same-field IsEB and the composition operation for linear maps.",
+      "hypotheses": "The only map premise is IsPPT. For example, at dimension one twice the identity is admissible and changes both the trace and the identity.",
+      "nonvacuity": "For n = 1 the identity is a nonzero PPT map satisfying the premise, so the universal quantifier includes a genuine test case.",
+      "quantifiers": "The dimension n is universal and precedes every complex-linear endomorphism of the full matrix space of that dimension.",
+      "scope_and_credit": "Conjecture 9.5 on page 23 is credited there to Christandl’s 2012 Banff presentation. It is the complex vertex of the equivalence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extra natural-number case n = 0 gives zero tensor outputs and their empty-sum separability witness at every r.",
+      "clause": "real-and-complex-ipt-squared",
+      "conclusion": "Conjecture 9.7 says that every such map has an entanglement-breaking square over the same field, separately for the complexes and the reals.",
+      "definitions": "IPT2 applies the Choi-invariance hypothesis to the map and the same-field entanglement-breaking predicate to its composite with itself.",
+      "dependencies": "Both instances use IsIPT and IsEB, and the target specializes the generic RCLike parameter to ℂ and ℝ.",
+      "hypotheses": "IsIPT is the sole map premise. Both field instances range over arbitrary linear endomorphisms meeting complete positivity and first partial-transpose invariance.",
+      "nonvacuity": "The identity endomorphism at dimension one meets the IPT conditions over each of the two fields.",
+      "quantifiers": "Each of the real and complex propositions universally quantifies n and all endomorphisms linear over its own field.",
+      "scope_and_credit": "The two field branches appear under Conjecture 9.7 on page 24, and the real branch is also stated in the introduction on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-dimensional endomorphisms and zero auxiliary spaces contribute statements about the unique zero output, so both global implications retain the positive-dimensional scope.",
+      "clause": "global-equivalence",
+      "conclusion": "The target asserts both biconditionals. Proposition 9.9 supplies their forward implications and the question after its proof asks for equivalence.",
+      "definitions": "The conjuncts connect complex PPT2C to complex IPT2 and complex IPT2 to real IPT2, which suffices for mutual equivalence of all three.",
+      "dependencies": "The target unfolds only the three conjecture propositions. The separately cited result proves the matching upstream claim at the pinned commit.",
+      "hypotheses": "The equivalence itself is unconditional. The implications in its components assume the full antecedent conjecture over every dimension.",
+      "nonvacuity": "Each conjecture has genuine positive-dimensional map instances, and the two reverse implications impose additional logical obligations beyond the forward chain.",
+      "quantifiers": "The universal dimensions and endomorphisms are bound inside each of the three propositions before either biconditional is formed.",
+      "scope_and_credit": "Chiribella, Davidson, Paulsen and Rahaman ask this on page 25. TrureTuring is credited for the later formal proof of the two equivalences.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2ce41fd91c68f7f63befe72bd2ce10291d2c032d40aba8e760bd305d5302600",
+  "repository": "lean4human/L4H-20261209-210438-FADB-CDPRPPTIPTSquaredEquivalence",
+  "reviewer_operation": "site-review-BLeXfQ7SRJMml9byhRl-WkvnHHWW3TosaKviXBWGKJ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sentence after the proof of Proposition 9.9 on page 25 asks whether all three propositions are equivalent. Conjectures 9.5 and 9.7 provide the complex PPT and both field-specific IPT propositions. The frozen statement uses the same full matrix endomorphisms, all dimensions, the positive and invariant first-transpose predicates, and same-field entanglement breaking of the self-composite. The two biconditionals contain the two converse obligations and the forward chain. Sections 3, 6, 8, and 9.1 account for the definitions, and the harmless n = 0 and r = 0 cases preserve the source’s positive-dimensional coverage.",
+  "source_digest": "8de40b53816f45574d696f1723d4785a99a5a511b67e284efc895ae450a004eb",
+  "target_id": "proposition"
+}
